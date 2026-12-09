@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="36.00" TargetName="Kinetix_Motion_Preempt" TargetType="Controller" ContainsContext="false" ExportDate="Thu Nov 12 16:47:38 2026" ExportOptions="NoRawData L5KData DecoratedData ForceProtectedEncoding AllProjDocTrans">
-<Controller Use="Target" Name="Kinetix_Motion_Preempt" ProcessorType="5069-L306ERM" MajorRev="36" MinorRev="11" ProjectCreationDate="Wed Oct 28 12:25:31 2026" LastModifiedDate="Wed Nov 11 16:50:19 2026" SFCExecutionControl="CurrentActive" SFCRestartPosition="MostRecent" SFCLastScan="DontScan" ProjectSN="16#70db_628e"
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="36.00" TargetName="Kinetix_Motion_Preempt" TargetType="Controller" ContainsContext="false" ExportDate="Wed Dec 09 14:33:15 2026" ExportOptions="NoRawData L5KData DecoratedData ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Target" Name="Kinetix_Motion_Preempt" ProcessorType="5069-L306ERM" MajorRev="36" MinorRev="11" ProjectCreationDate="Thu Dec 03 13:04:48 2026" LastModifiedDate="Wed Dec 09 14:31:56 2026" SFCExecutionControl="CurrentActive" SFCRestartPosition="MostRecent" SFCLastScan="DontScan" ProjectSN="16#70db_628e"
  MatchProjectToController="false" CanUseRPIFromProducer="false" InhibitAutomaticFirmwareUpdate="0" PassThroughConfiguration="EnabledWithAppend" DownloadProjectDocumentationAndExtendedProperties="true" DownloadProjectCustomProperties="true" ReportMinorOverflow="false" EtherNetIPMode="A1/A2: Dual-IP" AutoDiagsEnabled="true" WebServerEnabled="false">
 <RedundancyInfo Enabled="false" KeepTestEditsOnSwitchOver="false"/>
 <Security Code="0" ChangesToDetect="16#ffff_ffff_ffff_ffff"/>
@@ -264,7 +264,7 @@
 <Tag Name="Servo_Axis" TagType="Base" DataType="AXIS_CIP_DRIVE" ExternalAccess="Read/Write" OpcUaAccess="None">
 <Data Format="Axis">
 <AxisParameters MotionGroup="Primary_Motion_Group" MotionModule="K5300_Drive:Ch1" ApplicationCatalogNumberInstance="0" ApplicationCatalogNumberVersion="0" AxisConfiguration="Position Loop" FeedbackConfiguration="Motor Feedback" MotorDataSource="Database" MotorCatalogNumber="MPL-A430P-M" Feedback1Type="Hiperface" MotorType="Rotary Permanent Magnet" MotionScalingConfiguration="Control Scaling"
- ConversionConstant="1000.0" OutputCamExecutionTargets="0" PositionUnits="Degrees" AverageVelocityTimebase="0.25" PositionUnwind="1000000" HomeMode="Active" HomeDirection="Bi-directional Forward" HomeSequence="Switch" HomeConfigurationBits="16#0000_0000" HomePosition="0.0" HomeOffset="0.0"
+ ConversionConstant="1000.0" OutputCamExecutionTargets="0" PositionUnits="Degrees" AverageVelocityTimebase="0.25" PositionUnwind="1000000" HomeMode="Active" HomeDirection="Bi-directional Forward" HomeSequence="Immediate" HomeConfigurationBits="16#0000_0000" HomePosition="0.0" HomeOffset="0.0"
  HomeSpeed="5.0" HomeReturnSpeed="2.0" MaximumSpeed="25500.0" MaximumAcceleration="2511080.8" MaximumDeceleration="2511080.8" ProgrammedStopMode="Fast Stop" MasterInputConfigurationBits="1" MasterPositionFilterBandwidth="0.1" VelocityFeedforwardGain="100.0" AccelerationFeedforwardGain="0.0" PositionErrorTolerance="489.33624"
  PositionLockTolerance="3.6" VelocityOffset="0.0" TorqueOffset="0.0" FrictionCompensationWindow="0.0" BacklashReversalOffset="0.0" TuningTravelLimit="0.0" TuningSpeed="0.0" TuningTorque="100.0" DampingFactor="1.0" DriveModelTimeConstant="5.09725243e-004" PositionServoBandwidth="19.514795"
  VelocityServoBandwidth="78.05918" VelocityDroop="0.0" VelocityLimitPositive="53100.0" VelocityLimitNegative="-53100.0" VelocityThreshold="27000.0" VelocityStandstillWindow="300.0" TorqueLimitPositive="341.75082" TorqueLimitNegative="-341.75082" TorqueThreshold="307.57574" StoppingTorque="341.75082" StoppingTimeLimit="1.0"
@@ -337,7 +337,70 @@
 <DataValue DataType="REAL" Radix="Float" Value="70.0"/>
 </Data>
 </Tag>
+<Tag Name="Home_Backoff_Active" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Backoff_Distance_In" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[1.99999996e-002]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.02"/>
+</Data>
+</Tag>
+<Tag Name="Home_Backoff_MAM_Control_Tag" TagType="Base" DataType="MOTION_INSTRUCTION" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,0,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="MOTION_INSTRUCTION">
+<DataValueMember Name="FLAGS" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ER" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="IP" DataType="BOOL" Value="0"/>
+<DataValueMember Name="AC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACCEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DECEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TrackingMaster" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CalculatedDataAvailable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ERR" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATUS" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATE" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="SEGMENT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EXERR" DataType="SINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Home_Backoff_Position_Deg" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
 <Tag Name="Home_Limit_Switch" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[PLC input for the simulated home switch]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_MAH_OSR" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[OSR storage bit before MAH]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -346,6 +409,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Press_Duration_ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Captured press duration]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -354,6 +420,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Press_Timer" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Measures how long the home button is held]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[[0,7000,0]]]>
 </Data>
@@ -368,6 +437,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Released" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[One-scan pulse when the button is released]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -376,6 +448,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Release_OSF_Storage" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[OSF storage bit]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -384,6 +459,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Reset_OSR_Storage" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[OSR storage bit for long press]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -392,6 +470,9 @@
 </Data>
 </Tag>
 <Tag Name="Home_Reset_Pulse" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[One-scan long-press reset pulse]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -399,7 +480,82 @@
 <DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
 </Data>
 </Tag>
+<Tag Name="Home_Search_Active" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Indicates that the slow search is running]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Search_Timer" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Search timeout; preset 60000ms]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,60000,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="60000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
 <Tag Name="Home_Start_Request" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Request generated by a short press]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Stop_OSR" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[OSR storage bit before the homing MAS]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Stop_Request" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Requests stopping the search]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Switch_Found" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Latched switch-detected state]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Home_Timeout_Fault" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Latched when the switch was not found in time]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -409,6 +565,9 @@
 </Tag>
 <Tag Name="Home_Trigger" TagType="Alias" Radix="Decimal" AliasFor="Local:1:I.Pt02.Data" ExternalAccess="Read/Write" OpcUaAccess="None"/>
 <Tag Name="Home_Valid" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Indicates that the axis has a valid home reference]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[0]]>
 </Data>
@@ -480,6 +639,28 @@
 <DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
 </Data>
 </Tag>
+<Tag Name="Limit_Jog_Speed_DegPerSec" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Converted limit speed]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Limit_Jog_Speed_InPerSec" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Slow downward speed while the home limit is active]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1.00000000e-003]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.001"/>
+</Data>
+</Tag>
 <Tag Name="Machine_Enable" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
 <Data Format="L5K">
 <![CDATA[1]]>
@@ -517,6 +698,9 @@
 </Data>
 </Tag>
 <Tag Name="MAH_Control_Tag" TagType="Base" DataType="MOTION_INSTRUCTION" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Homing MAH control/status]]>
+</Description>
 <Data Format="L5K">
 <![CDATA[[33554432,0,0,0,0,0,0,0,0]]]>
 </Data>
@@ -591,6 +775,34 @@
 </Structure>
 </Data>
 </Tag>
+<Tag Name="MAJ_Home_Control_Tag" TagType="Base" DataType="MOTION_INSTRUCTION" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Homing MAJ control/status]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,0,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="MOTION_INSTRUCTION">
+<DataValueMember Name="FLAGS" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ER" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="IP" DataType="BOOL" Value="0"/>
+<DataValueMember Name="AC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACCEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DECEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TrackingMaster" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CalculatedDataAvailable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ERR" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATUS" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATE" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="SEGMENT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EXERR" DataType="SINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</Tag>
 <Tag Name="MAM_Control_Tag" TagType="Base" DataType="MOTION_INSTRUCTION" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
 <Data Format="L5K">
 <![CDATA[[33554432,0,0,0,0,0,0,0,0]]]>
@@ -627,6 +839,34 @@
 <DataValueMember Name="DN" DataType="BOOL" Value="1"/>
 <DataValueMember Name="ER" DataType="BOOL" Value="0"/>
 <DataValueMember Name="PC" DataType="BOOL" Value="1"/>
+<DataValueMember Name="IP" DataType="BOOL" Value="0"/>
+<DataValueMember Name="AC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACCEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DECEL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TrackingMaster" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CalculatedDataAvailable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ERR" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATUS" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATE" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="SEGMENT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EXERR" DataType="SINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="MAS_Home_Control_Tag" TagType="Base" DataType="MOTION_INSTRUCTION" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Homing MAS control/status]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,0,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="MOTION_INSTRUCTION">
+<DataValueMember Name="FLAGS" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ER" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PC" DataType="BOOL" Value="0"/>
 <DataValueMember Name="IP" DataType="BOOL" Value="0"/>
 <DataValueMember Name="AC" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ACCEL" DataType="BOOL" Value="0"/>
@@ -713,6 +953,28 @@
 </Structure>
 </Data>
 </Tag>
+<Tag Name="NoHome_Jog_Speed_DegPerSec" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Converted slow speed]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="NoHome_Jog_Speed_InPerSec" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Slow jog/search speed while not homed]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1.00000000e-003]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.001"/>
+</Data>
+</Tag>
 <Tag Name="Position_Move_Trigger" TagType="Alias" Radix="Decimal" AliasFor="Local:1:I.Pt03.Data" ExternalAccess="Read/Write" OpcUaAccess="None"/>
 <Tag Name="Position_Zero_OSR" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
 <Data Format="L5K">
@@ -728,6 +990,17 @@
 </Data>
 <Data Format="Decorated">
 <DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Selected_Jog_Speed_DegPerSec" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Speed selected for the manual jog MAJs]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
 </Data>
 </Tag>
 <Tag Name="Target_Position_Degrees" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
@@ -793,96 +1066,287 @@
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
+<Comment>
+<![CDATA[Converts the configured slow speed from inches per second to the axis units of degrees per second]]>
+</Comment>
 <Text>
-<![CDATA[XIC(Machine_Enable)MSO(Servo_Axis,MSO_Control_Tag);]]>
+<![CDATA[CPT(NoHome_Jog_Speed_DegPerSec,NoHome_Jog_Speed_InPerSec * Motor_Deg_Per_Inch);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
+<Comment>
+<![CDATA[Converts the configured slow speed from inches per second to the axis units of degrees per second]]>
+</Comment>
 <Text>
-<![CDATA[XIC(Home_Trigger)RTO(Home_Press_Timer,?,?);]]>
+<![CDATA[CPT(Limit_Jog_Speed_DegPerSec,Limit_Jog_Speed_InPerSec * Motor_Deg_Per_Inch);]]>
 </Text>
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[XIC(Home_Trigger)OSF(Home_Release_OSF_Storage,Home_Released);]]>
+<![CDATA[CPT(Home_Backoff_Position_Deg,0 - (Home_Backoff_Distance_In * Motor_Deg_Per_Inch));]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
 <Text>
-<![CDATA[XIC(Home_Released)MOVE(Home_Press_Timer.ACC,Home_Press_Duration_ms);]]>
+<![CDATA[XIC(Machine_Enable)MSO(Servo_Axis,MSO_Control_Tag);]]>
 </Text>
 </Rung>
 <Rung Number="9" Type="N">
+<Comment>
+<![CDATA[Accumulates the time that the home button is held. A 7 second hold clears the current home reference]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Trigger)RTO(Home_Press_Timer,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment>
+<![CDATA[Generates a one-scan pulse when the home button changes from pressed to released]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Trigger)OSF(Home_Release_OSF_Storage,Home_Released);]]>
+</Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Comment>
+<![CDATA[Copies the accumulated home-button hold time before the timer is reset]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Released)MOVE(Home_Press_Timer.ACC,Home_Press_Duration_ms);]]>
+</Text>
+</Rung>
+<Rung Number="12" Type="N">
+<Comment>
+<![CDATA[Requests homing when the released button was held for more than 0 ms and no more than 3000 ms]]>
+</Comment>
 <Text>
 <![CDATA[XIC(Home_Released)GT(Home_Press_Duration_ms,0)LE(Home_Press_Duration_ms,3000)OTE(Home_Start_Request);]]>
 </Text>
 </Rung>
-<Rung Number="10" Type="N">
+<Rung Number="13" Type="N">
+<Comment>
+<![CDATA[Creates a one-scan pulse once the home button has been held for 7000 ms]]>
+</Comment>
 <Text>
 <![CDATA[XIC(Home_Press_Timer.DN)OSR(Home_Reset_OSR_Storage,Home_Reset_Pulse);]]>
 </Text>
 </Rung>
-<Rung Number="11" Type="N">
+<Rung Number="14" Type="N">
+<Comment>
+<![CDATA[Clears the valid-home flag after the 7 second home button hold]]>
+</Comment>
 <Text>
 <![CDATA[XIC(Home_Reset_Pulse)OTU(Home_Valid);]]>
 </Text>
 </Rung>
-<Rung Number="12" Type="N">
+<Rung Number="15" Type="N">
+<Comment>
+<![CDATA[Resets the home button timer after its duration has been captured
+A press between 3 - 7 seconds intentionally does not start a home search, nor a clear home reference action.]]>
+</Comment>
 <Text>
 <![CDATA[XIC(Home_Released)RES(Home_Press_Timer);]]>
 </Text>
 </Rung>
-<Rung Number="13" Type="N">
-<Text>
-<![CDATA[XIC(Machine_Enable)XIC(Home_Start_Request)XIO(Servo_Axis.JogStatus)XIO(Servo_Axis.MoveStatus)MAH(Servo_Axis,MAH_Control_Tag);]]>
-</Text>
-</Rung>
-<Rung Number="14" Type="N">
-<Text>
-<![CDATA[XIC(Machine_Enable)XIC(Jog_Button)XIO(Jog_Down_Button)OTE(Jog_Up_Request);]]>
-</Text>
-</Rung>
-<Rung Number="15" Type="N">
-<Text>
-<![CDATA[XIC(Machine_Enable)XIC(Jog_Down_Button)XIO(Jog_Button)OTE(Jog_Down_Request);]]>
-</Text>
-</Rung>
 <Rung Number="16" Type="N">
+<Comment>
+<![CDATA[Starts the home search only when the axis is enabled and idle, the home switch is active, and no timeout or stop request is pending]]>
+</Comment>
 <Text>
-<![CDATA[[XIO(Jog_Up_Request) XIO(Jog_Down_Request) ,XIC(Jog_Up_Request) XIC(Jog_Down_Request) ]OTE(Jog_Stop_Request);]]>
+<![CDATA[XIC(Machine_Enable)XIC(Home_Start_Request)XIO(Home_Limit_Switch)XIO(Home_Timeout_Fault)XIO(Home_Stop_Request)XIO(Servo_Axis.JogStatus)XIO(Servo_Axis.MoveStatus)OTL(Home_Search_Active);]]>
 </Text>
 </Rung>
 <Rung Number="17" Type="N">
+<Comment>
+<![CDATA[Marks the position as not homed while a new home search is in progress]]>
+</Comment>
 <Text>
-<![CDATA[XIC(Jog_Up_Request)MAJ(Servo_Axis,MAJ_Control_Tag,0,Jog_Speed_DegPerSec,Units per sec,100,Units per sec2,100,Units per sec2,Trapezoidal,0,0,0,0,0,0,0);]]>
+<![CDATA[XIC(Home_Search_Active)OTU(Home_Valid);]]>
 </Text>
 </Rung>
 <Rung Number="18" Type="N">
+<Comment>
+<![CDATA[Times the home search and becomes done after 60 seconds if the search has not ended]]>
+</Comment>
 <Text>
-<![CDATA[XIC(Jog_Down_Request)MAJ(Servo_Axis,MAJ_Down_Control_Tag,1,Jog_Speed_DegPerSec,Units per sec,100,Units per sec2,100,Units per sec2,Trapezoidal,0,0,0,0,0,0,0);]]>
+<![CDATA[XIC(Home_Search_Active)TON(Home_Search_Timer,?,?);]]>
 </Text>
 </Rung>
 <Rung Number="19" Type="N">
+<Comment>
+<![CDATA[Latches detection of the PLC home switch input while the homing search is active]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Search_Active)XIC(Home_Limit_Switch)OTL(Home_Switch_Found);]]>
+</Text>
+</Rung>
+<Rung Number="20" Type="N">
+<Comment>
+<![CDATA[Latches a home seaerch timeout if 60 seconds elapse before the limit switch is detected]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Search_Active)XIC(Home_Search_Timer.DN)XIO(Home_Switch_Found)OTL(Home_Timeout_Fault);]]>
+</Text>
+</Rung>
+<Rung Number="21" Type="N">
+<Comment>
+<![CDATA[Requests a controlled stop when the home switch is found or the search timer expires]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Search_Active)[XIC(Home_Switch_Found) ,XIC(Home_Search_Timer.DN) ]OTL(Home_Stop_Request);]]>
+</Text>
+</Rung>
+<Rung Number="22" Type="N">
+<Comment>
+<![CDATA[Runs the slow upward home search jog while Home_Search_Active is true. The switch/timeout logic requests a separate MAS stop.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Search_Active)MAJ(Servo_Axis,MAJ_Home_Control_Tag,0,NoHome_Jog_Speed_DegPerSec,0,0,0,0,0,0,0,0,0,0,0,0,0);]]>
+</Text>
+</Rung>
+<Rung Number="23" Type="N">
+<Comment>
+<![CDATA[Ends the active search state when the home search logic requests a stop]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Stop_Request)OTU(Home_Search_Active);]]>
+</Text>
+</Rung>
+<Rung Number="24" Type="N">
+<Comment>
+<![CDATA[Executes one MAS command to stop the home search jog after Home_Stop_Request becomes true]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Stop_Request)ONS(Home_Stop_OSR)MAS(Servo_Axis,MAS_Home_Control_Tag,0,0,0,0,0,0,0);]]>
+</Text>
+</Rung>
+<Rung Number="25" Type="N">
+<Comment>
+<![CDATA[Issues MAH only after the home switch is found, the search MAS process is complete, and the axis is stopped]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Switch_Found)XIC(MAS_Home_Control_Tag.PC)XIO(Servo_Axis.JogStatus)XIO(Servo_Axis.MoveStatus)XIO(Home_Timeout_Fault)ONS(Home_MAH_OSR)MAH(Servo_Axis,MAH_Control_Tag);]]>
+</Text>
+</Rung>
+<Rung Number="26" Type="N">
+<Comment>
+<![CDATA[Selects the manual jog speed based on home status and home-limit status]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Limit_Switch)MOVE(Limit_Jog_Speed_DegPerSec,Selected_Jog_Speed_DegPerSec);]]>
+</Text>
+</Rung>
+<Rung Number="27" Type="N">
+<Comment>
+<![CDATA[Selects the manual jog speed based on home status and home-limit status]]>
+</Comment>
+<Text>
+<![CDATA[XIO(Home_Limit_Switch)XIO(Home_Valid)MOVE(NoHome_Jog_Speed_DegPerSec,Selected_Jog_Speed_DegPerSec);]]>
+</Text>
+</Rung>
+<Rung Number="28" Type="N">
+<Comment>
+<![CDATA[Selects the manual jog speed based on home status and home-limit status]]>
+</Comment>
+<Text>
+<![CDATA[XIO(Home_Limit_Switch)XIC(Home_Valid)MOVE(Jog_Speed_DegPerSec,Selected_Jog_Speed_DegPerSec);]]>
+</Text>
+</Rung>
+<Rung Number="29" Type="N">
+<Comment>
+<![CDATA[Marks the axis homed after MAH complets and clears the search flags and timer for the next cycle]]>
+</Comment>
+<Text>
+<![CDATA[XIC(MAH_Control_Tag.DN)OTL(Home_Backoff_Active)OTU(Home_Switch_Found)OTU(Home_Stop_Request)RES(Home_Search_Timer);]]>
+</Text>
+</Rung>
+<Rung Number="30" Type="N">
+<Comment>
+<![CDATA[Clears the homing stop request after a timeout stop completes without finding the switch]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Timeout_Fault)XIC(MAS_Home_Control_Tag.PC)XIO(Home_Switch_Found)OTU(Home_Stop_Request);]]>
+</Text>
+</Rung>
+<Rung Number="31" Type="N">
+<Comment>
+<![CDATA[Creates a jog request only when the machine is enabled and no home search or home stop is active]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Machine_Enable)XIC(Jog_Button)XIO(Jog_Down_Button)XIO(Home_Search_Active)XIO(Home_Stop_Request)XIO(Home_Limit_Switch)OTE(Jog_Up_Request);]]>
+</Text>
+</Rung>
+<Rung Number="32" Type="N">
+<Comment>
+<![CDATA[Creates a jog request only when the machine is enabled and no home search or home stop is active]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Machine_Enable)XIC(Jog_Down_Button)XIO(Jog_Button)XIO(Home_Search_Active)XIO(Home_Stop_Request)OTE(Jog_Down_Request);]]>
+</Text>
+</Rung>
+<Rung Number="33" Type="N">
+<Text>
+<![CDATA[[XIO(Jog_Up_Request) XIO(Jog_Down_Request) ,[XIC(Jog_Up_Request) XIC(Jog_Down_Request) ,XIC(Home_Limit_Switch) XIC(MAJ_Control_Tag.IP) ] ]OTE(Jog_Stop_Request);]]>
+</Text>
+</Rung>
+<Rung Number="34" Type="N">
+<Text>
+<![CDATA[XIC(Jog_Up_Request)MAJ(Servo_Axis,MAJ_Control_Tag,0,Selected_Jog_Speed_DegPerSec,Units per sec,100,Units per sec2,100,Units per sec2,Trapezoidal,0,0,0,0,0,0,0);]]>
+</Text>
+</Rung>
+<Rung Number="35" Type="N">
+<Text>
+<![CDATA[XIC(Jog_Down_Request)MAJ(Servo_Axis,MAJ_Down_Control_Tag,1,Selected_Jog_Speed_DegPerSec,Units per sec,100,Units per sec2,100,Units per sec2,Trapezoidal,0,0,0,0,0,0,0);]]>
+</Text>
+</Rung>
+<Rung Number="36" Type="N">
 <Text>
 <![CDATA[XIC(Jog_Stop_Request)MAS(Servo_Axis,MAS_Control_Tag,1,0,0,0,0,0,0);]]>
 </Text>
 </Rung>
-<Rung Number="20" Type="N">
+<Rung Number="37" Type="N">
 <Text>
 <![CDATA[XIC(Local:1:I.Pt04.Data)OTE(Home_Limit_Switch);]]>
 </Text>
 </Rung>
-<Rung Number="21" Type="N">
+<Rung Number="38" Type="N">
+<Comment>
+<![CDATA[Allows the target move only when the axis is enabled, homed, and not searching or stopping for homing]]>
+</Comment>
 <Text>
-<![CDATA[XIC(Machine_Enable)XIC(Servo_Axis.MotionStatus.7)XIC(Position_Move_Trigger)MAM(Servo_Axis,MAM_Control_Tag,0,Target_Position_Degrees,Jog_Speed_DegPerSec,0,100,0,100,0,0,0,0,0,0,0,0,0,0,0);]]>
+<![CDATA[XIC(Machine_Enable)XIC(Home_Valid)XIC(Servo_Axis.MotionStatus.7)XIC(Position_Move_Trigger)XIO(Home_Search_Active)XIO(Home_Stop_Request)XIO(Home_Limit_Switch)MAM(Servo_Axis,MAM_Control_Tag,0,Target_Position_Degrees,Jog_Speed_DegPerSec,0,100,0,100,0,0,0,0,0,0,0,0,0,0,0);]]>
 </Text>
 </Rung>
-<Rung Number="22" Type="N">
+<Rung Number="39" Type="N">
+<Comment>
+<![CDATA[Moves downward by the configured backoff distance at the limit-active slow speed after the home reference is established]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Backoff_Active)MAM(Servo_Axis,Home_Backoff_MAM_Control_Tag,1,Home_Backoff_Position_Deg,Limit_Jog_Speed_DegPerSec,0,1100,0,100,0,0,0,0,0,0,0,0,0,0,0);]]>
+</Text>
+</Rung>
+<Rung Number="40" Type="N">
+<Comment>
+<![CDATA[Marks homing complete only after the backoff move finishes and the home-limit input is no longer active. Clears the homing sequence flags and timer]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Home_Backoff_MAM_Control_Tag.DN)XIO(Home_Limit_Switch)OTL(Home_Valid)OTU(Home_Backoff_Active)OTU(Home_Switch_Found)OTU(Home_Stop_Request)RES(Home_Search_Timer);]]>
+</Text>
+</Rung>
+<Rung Number="41" Type="N">
 <Text>
 <![CDATA[XIC(Fault_Reset_Trigger)MAFR(Servo_Axis,MAFR_Control_Tag);]]>
 </Text>
 </Rung>
-<Rung Number="23" Type="N">
+<Rung Number="42" Type="N">
+<Comment>
+<![CDATA[Clears the latched home search timeout fault when the fault reset input is activated]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Fault_Reset_Trigger)OTU(Home_Timeout_Fault);]]>
+</Text>
+</Rung>
+<Rung Number="43" Type="N">
 <Text>
 <![CDATA[XIC(Position_Zero_Trigger)ONS(Position_Zero_OSR)MRP(Servo_Axis,MRP_Control_Tag,0,0,0);]]>
 </Text>
